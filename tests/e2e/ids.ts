@@ -1,0 +1,2 @@
+/** Kept by hand, so removing a tool from the site by accident fails a test. */
+export const TOOL_IDS = ['sign-pdf', 'edit-pdf', 'redact-pdf', 'compare-pdf', 'merge-pdf', 'split-pdf', 'organize-pdf', 'extract-pages', 'delete-pages', 'rotate-pdf', 'pdf-to-images', 'pdf-to-text', 'pdf-to-word', 'ocr', 'images-to-pdf', 'word-to-pdf', 'markdown-to-pdf', 'text-to-pdf', 'html-to-pdf', 'compress-pdf', 'page-numbers', 'watermark-pdf', 'protect-pdf', 'unlock-pdf', 'pdf-metadata', 'convert-image', 'resize-image', 'crop-image', 'rotate-image', 'compress-image'];

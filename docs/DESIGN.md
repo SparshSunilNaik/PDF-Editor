@@ -28,9 +28,9 @@ drops below 4.5:1 or any control edge below 3:1, in either theme.
 
 | Token | Light | Dark | Role |
 | --- | --- | --- | --- |
-| `--ground` | `#F8F4EC` ivory | `#1E1714` | page |
-| `--sheet` | `#FFFDF8` | `#2A201B` | panels, menus, paper |
-| `--linen` | `#E9DFD0` | `#352922` | worktable, hover, insets |
+| `--ground` | `#F8F4EC` ivory | `#271D18` cocoa | page |
+| `--sheet` | `#FFFDF8` | `#33271F` | panels, menus, paper |
+| `--linen` | `#E9DFD0` | `#3E3028` | worktable, hover, insets |
 | `--ink` / `--ink-2` | `#342A25` / `#6A584D` | `#F4EADD` / `#C9B6A5` | text / supporting text |
 | `--kiln` | `#A3492F` | `#E39A7C` | actions, links, selection |
 | `--terracotta` | `#C56B4E` | `#C56B4E` | large blocks and icons only |

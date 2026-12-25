@@ -1,6 +1,7 @@
 import fontkit from '@cantoo/fontkit';
 import type { PDFDocument, PDFFont } from '@cantoo/pdf-lib';
 import type { FontId } from '../lib/elements';
+import { fallbackFile, fontFile } from '../lib/fontfiles';
 
 type Loader = (file: string) => Promise<Uint8Array>;
 let load: Loader = async (file) => {
@@ -16,11 +17,6 @@ export const fontBytes = (file: string) => {
   if (!p) { p = load(file); bytes.set(file, p); p.catch(() => bytes.delete(file)); }
   return p;
 };
-
-const FAMILY = { sans: 'LiberationSans', serif: 'LiberationSerif', mono: 'LiberationMono' } as const;
-export const fontFile = (id: FontId, bold: boolean, italic: boolean) =>
-  id === 'hand' ? 'Caveat-Regular.ttf' : `${FAMILY[id]}-${bold ? (italic ? 'BoldItalic' : 'Bold') : italic ? 'Italic' : 'Regular'}.ttf`;
-export const fallbackFile = (bold: boolean) => `NotoSans-${bold ? 'Bold' : 'Regular'}.ttf`;
 
 export type Style = { font: FontId; bold: boolean; italic: boolean };
 export type Segment =
