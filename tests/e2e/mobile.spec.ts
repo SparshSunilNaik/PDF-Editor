@@ -5,6 +5,7 @@ import { asFile, elementBox, openEditor, openTool, save, uploadSignature } from 
 test('sign on a phone', async ({ page }) => {
   await openEditor(page, await makePdf([{}, {}]), 'letter.pdf', 'sign-pdf'); await uploadSignature(page);
   const v = page.viewportSize()!, tools = (await page.locator('.tools').boundingBox())!; expect(tools.y + tools.height).toBeLessThanOrEqual(v.height + 1); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await page.getByRole('button', { name: 'Signing lines' }).click(); const m = (await page.locator('.pop:popover-open').boundingBox())!; expect(m.y).toBeGreaterThanOrEqual(0); expect(m.y + m.height).toBeLessThanOrEqual(v.height); await page.getByRole('button', { name: /^Page 1: / }).click();
   const a = await elementBox(page), out = await save(page, () => page.getByRole('button', { name: 'Download signed PDF' }).click()), [i] = await imageBoxes(out.bytes, a.page + 1); expect(Math.abs(i!.x - a.x)).toBeLessThan(0.6); expect(Math.abs(i!.y - a.y)).toBeLessThan(0.6);
 });
 test('no sideways scrolling, and controls are large enough to tap', async ({ page }) => {

@@ -85,7 +85,7 @@ function Board({ tool, mode, first, onReset }: { tool: ToolMeta; mode: Mode; fir
               {selects ? <button type="button" className="tile-pic" aria-pressed={on} aria-label={`${name}${mode === 'delete' ? ', delete' : ''}`} onClick={() => toggle(x.id)}>{pic}<span className="tick" aria-hidden /></button>
                 : mode === 'rotate' ? <button type="button" className="tile-pic" aria-label={`Turn page ${i + 1} right. Now ${((x.rotate % 360) + 360) % 360} degrees`} onClick={() => turn((q) => q.id === x.id, 90)}>{pic}</button>
                 : <span className="tile-pic">{pic}</span>}
-              <span className="tile-n num">{mode === 'split' ? `${i + 1}, part ${part + 1}` : i + 1}</span>
+              <span className="tile-n num">{mode === 'split' ? `Page ${i + 1}, part ${part + 1}` : i + 1}</span>
               {mode === 'organize' ? <span className="tile-tools">
                 <button type="button" className="btn icon" aria-label={`Move page ${i + 1} earlier`} disabled={!i} onClick={() => move(i, i - 1)}><ArrowLeft size={17} aria-hidden /></button><button type="button" className="btn icon" aria-label={`Move page ${i + 1} later`} disabled={i === items.length - 1} onClick={() => move(i, i + 1)}><ArrowRight size={17} aria-hidden /></button>
                 <button type="button" className="btn icon" aria-label={`Turn page ${i + 1} right`} onClick={() => (x.blank ? edit((l) => l.map((q) => (q.id === x.id ? { ...q, w: q.h, h: q.w } : q))) : turn((q) => q.id === x.id, 90))}><ArrowClockwise size={17} aria-hidden /></button>

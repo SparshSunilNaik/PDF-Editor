@@ -39,6 +39,7 @@ html.dragging, html.dragging * { user-select: none; -webkit-user-select: none; }
 .saved-sigs { display: grid; gap: 8px; } .saved-sigs li { display: flex; align-items: center; gap: 6px; } .saved-sig { flex: 1; height: 96px; display: grid; place-items: center; background: #fffdf8; border: 1px solid var(--line-strong); border-radius: var(--r-control); padding: 10px; } .saved-sig:hover { box-shadow: 0 0 0 2px var(--kiln); } .saved-sig img { max-height: 74px; max-width: 100%; width: auto; object-fit: contain; }
 .keys div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); font-size: var(--t-14); } .keys div:first-child { border: 0; }
 
+@media (max-width: 639px) { .hands { grid-template-columns: 1fr 1fr; } .hands { --hand: 23px; } .hands span { height: 64px; padding: 0 6px; } }
 @media (max-width: 999px) { .tool { padding-inline: 11px; } }
 @media (max-width: 639px) {
   /* The page comes first; tools sit under the thumb. */

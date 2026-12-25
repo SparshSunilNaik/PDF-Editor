@@ -49,7 +49,7 @@ function Desk({ tool, about, pdf, onReset }: { tool: ToolMeta; about: string; pd
           <button type="button" className="btn line" onClick={() => { const m = { id: uid(), page: 0, x: 72, y: 72, w: 180, h: 24 }; setMarks((l) => [...l, m]); setSel(m.id); toast('Box added to page 1'); }}>Add a box to page 1</button>
           <Segmented label="Sharpness" value={dpi} onChange={setDpi} options={[{ value: 150, label: 'Smaller file' }, { value: 200, label: 'Clear' }, { value: 300, label: 'Print' }]} />
           <Notice tone="care">The new PDF is made of pictures. Its text cannot be selected or searched; run “Read scanned pages” on it if you need that back.</Notice>
-          {marks.length ? <button type="button" className="btn" onClick={() => setMarks([])}><Trash size={18} aria-hidden />Remove all {marks.length} {marks.length === 1 ? 'box' : 'boxes'}</button> : null}
+          {marks.length ? <button type="button" className="btn" onClick={() => setMarks([])}><Trash size={18} aria-hidden />{marks.length === 1 ? 'Remove the box' : `Remove all ${marks.length} boxes`}</button> : null}
           {err ? <Notice tone="bad">{err}</Notice> : null}
           <div className="runbar">{job ? <><ProgressBar done={job.p.done} total={job.p.total} label={`${job.p.label ?? 'Starting'}…`} /><button type="button" className="btn line" onClick={() => { job.ctl.abort(); setJob(null); }}>Stop</button></> : <button type="button" className="btn primary big" disabled={!marks.length} onClick={run}>{marks.length ? `Redact ${marks.length} ${marks.length === 1 ? 'area' : 'areas'}` : 'Mark something first'}</button>}</div>
         </section>

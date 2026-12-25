@@ -13,6 +13,7 @@ import { download, pdfBlob, stem, uid, type AppFile } from '../../lib/files';
 import { clearFiles, peekFiles } from '../../lib/handoff';
 import { getProject, removeProject, saveProject } from '../../lib/db';
 import { embeddable } from '../../lib/images';
+import { signingLines } from '../../lib/spots';
 import { useStore } from '../../lib/store';
 import { call } from '../../engine/client';
 import { setLeaveGuard } from '../../app/router';
@@ -50,15 +51,7 @@ export default function EditorTool({ tool }: { tool: ToolMeta }) {
 async function findSpots(ed: Editor): Promise<Spot[]> {
   const out: Spot[] = [];
   for (let i = 0; i < Math.min(ed.pages.length, 60) && out.length < 12; i++) {
-    const bits = await pageText(await ed.pdf.doc.getPage(i + 1));
-    for (const [n, b] of bits.entries()) {
-      const m = /\b(signature|signed(?: by)?|sign here|authori[sz]ed signatory)\b/i.exec(b.str);
-      if (!m || b.str.length > 70 || b.h < 1 || Math.abs(b.dy ?? 0) > 0.1) continue;
-      const line = b.str.indexOf('_'), next = bits.slice(n + 1, n + 4).find((x) => Math.abs(x.y - b.y) < 3 && /_{3,}/.test(x.str));
-      const x = next ? next.x : line >= 0 ? b.x + (b.w * line) / b.str.length : /[:\s]$/.test(b.str) || b.str.length < 14 ? b.x + (/:\s*$/.test(b.str) ? b.w + 6 : 0) : b.x;
-      const above = !next && line < 0 && !/:\s*$/.test(b.str);
-      out.push({ page: i, x, y: above ? b.y - b.h * 1.3 : b.y + 3, label: b.str.replace(/[_\s:.]+$/g, '').trim().slice(0, 32) || 'Signature' });
-    }
+    for (const l of signingLines(await pageText(await ed.pdf.doc.getPage(i + 1)))) out.push({ ...l, page: i });
   }
   return out;
 }

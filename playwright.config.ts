@@ -5,8 +5,8 @@ export default defineConfig({
   webServer: { command: 'npx vite preview --port 4173 --strictPort', url: 'http://localhost:4173/PDF-Editor/', reuseExistingServer: true },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } }, testIgnore: /mobile/ },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testMatch: /sign|convert/ },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testMatch: /sign|convert/ },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 } }, testMatch: /sign|convert/ },
+    { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } }, testMatch: /sign|convert/ },
     { name: 'phone', use: { ...devices['Pixel 7'] }, testMatch: /mobile/ },
     { name: 'iphone', use: { ...devices['iPhone 14'] }, testMatch: /mobile/ },
   ],

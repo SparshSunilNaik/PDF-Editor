@@ -76,7 +76,7 @@ function Type({ ink, source }: { ink: string; source: Source }) {
     <>
       <div className="field"><label htmlFor="sig-name">Your name</label><input id="sig-name" name="signature-name" className="input" autoComplete="off" spellCheck={false} maxLength={60} value={text} onChange={(e) => setText(e.target.value)} /></div>
       <fieldset className="hands"><legend className="label">Handwriting</legend>
-        {HANDS.map(([f, k]) => <label key={f}><input type="radio" name="hand" checked={hand === f} onChange={() => setHand(f)} aria-label={f} /><span style={{ fontFamily: `"${f}"`, fontSize: `${30 * k}px`, color: ink }} aria-hidden>{text.trim() || 'Your name'}</span></label>)}</fieldset>
+        {HANDS.map(([f, k]) => <label key={f}><input type="radio" name="hand" checked={hand === f} onChange={() => setHand(f)} aria-label={f} /><span style={{ fontFamily: `"${f}"`, fontSize: `calc(var(--hand, 30px) * ${k})`, color: ink }} aria-hidden>{text.trim() || 'Your name'}</span></label>)}</fieldset>
     </>
   );
 }
