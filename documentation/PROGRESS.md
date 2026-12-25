@@ -8,6 +8,8 @@
 4. **Browser tests.** Signing on one-page, multi-page, sideways and cropped files; every tool; bad and protected files; keyboard; phones; offline; addresses; accessibility in both themes.
 5. **Looked at the screens.** Desktop, tablet and phone, light and dark.
 
+6. **Release.** The site is built into `docs/` on `main` and served from there by GitHub Pages. Version 1.0.0; the project is now in maintenance.
+
 ## Found by testing and looking, then fixed
 
 | Problem | Found by |
@@ -20,7 +22,7 @@
 | Keyboard focus stayed behind after duplicating or deleting | Browser test |
 | Saved work stayed listed after it was erased | Browser test |
 
-## Next
+## Known gaps, for later
 
 - Test in Firefox. The test build quits at start-up on the development machine ("Could not find profile folder").
 - Fill real form fields.

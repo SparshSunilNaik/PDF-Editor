@@ -1,0 +1,6 @@
+import{n,r,t}from"./BatchFlow-BbZ0MCwS.js";import{i,r as e}from"./pdfjs-BswZDSKV.js";import{B as a,W as o,p,u}from"./index-DKi44gbO.js";import{n as l,t as c}from"./textlayout-BjMf0ped.js";var d=o();function f({tool:o}){let[f,s]=r({marks:!0});return d.jsx(t,{tool:o,action:()=>`Get the text`,options:d.jsxs(d.Fragment,{children:[d.jsx(u,{checked:f.marks,onChange:n=>s({marks:n}),hint:`Adds a line such as “Page 2” between pages.`,children:`Mark where pages begin`}),d.jsx(p,{children:`Scanned pages are pictures, so they have no text to take. Use “Read scanned pages” for those.`})]}),run:{each:async(r,t)=>{let o=await e(r),p=[];try{for(let n=0;n<o.count;n++)t.signal.throwIfAborted(),t.progress({done:n,total:o.count,label:`page ${n+1}`}),p.push(c(l(await i(await o.doc.getPage(n+1)))))}finally{o.close()}if(!p.some(n=>n.trim()))throw new a(`empty`,`There is no text in this PDF; its pages are pictures. Try “Read scanned pages”.`);let u=p.map((n,r)=>f.marks&&p.length>1?`----- Page ${r+1} -----
+
+${n}`:n).join(`
+
+`);return[{name:n(r,``,`txt`),blob:new Blob([u+`
+`],{type:`text/plain;charset=utf-8`}),note:`${new Intl.NumberFormat().format(u.split(/\s+/).length)} words`}]}}})}export{f as default};

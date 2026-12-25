@@ -1,0 +1,1 @@
+var e={png:`image/png`,jpg:`image/jpeg`,webp:`image/webp`};export{e as t};

@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('..', import.meta.url)), dist = `${root}dist/`, BASE = '/PDF-Editor/', SITE = 'https://sparshsunilnaik.github.io';
+const root = fileURLToPath(new URL('..', import.meta.url)), dist = `${root}docs/`, BASE = '/PDF-Editor/', SITE = 'https://sparshsunilnaik.github.io';
 const html = await readFile(`${dist}index.html`, 'utf8');
 
 // 1. A real page for every tool, so deep links answer 200 with their own title. 404.html catches the rest.

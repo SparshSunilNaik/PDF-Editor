@@ -2,7 +2,9 @@
 
 Sign, edit and convert PDFs without giving them to anybody. Everything happens inside your browser: no uploads, accounts, adverts, tracking or watermarks.
 
-![Signing a letter in the editor](docs/screenshots/editor-desktop.png)
+**Use it now: [sparshsunilnaik.github.io/PDF-Editor](https://sparshsunilnaik.github.io/PDF-Editor/)**
+
+![Signing a letter in the editor](documentation/screenshots/editor-desktop.png)
 
 ## What it does
 
@@ -46,26 +48,34 @@ Needs Node 22 or later.
 ```sh
 npm install
 npm run dev          # http://localhost:5173/PDF-Editor/
-npm run build        # finished site in dist/
-npm run preview      # serve dist/ at http://localhost:4173/PDF-Editor/
+npm run build        # finished site in docs/
+npm run preview      # serve docs/ at http://localhost:4173/PDF-Editor/
 npm test             # unit tests
 npx playwright install chromium webkit
 npx playwright test --project=chromium --project=webkit --project=phone --project=iphone
 ```
 
+To run the browser tests against a published copy instead of the local one, set `SITE`:
+
+```sh
+SITE=https://sparshsunilnaik.github.io/PDF-Editor/ npx playwright test --project=chromium
+```
+
 ## Publishing
 
-There are no workflow files in this repository. To put the site on GitHub Pages from your own computer:
+Everything lives on `main`. The finished site is committed in `docs/`, and GitHub Pages serves that folder (**Settings → Pages → Deploy from a branch → main, /docs**).
 
 ```sh
 npm run build
-npm run stage:pages             # commits dist/ to a local gh-pages branch
-git push origin gh-pages        # a normal push, never forced
+git add -A && git commit
+git push
 ```
 
-Then choose **Settings → Pages → Deploy from a branch → gh-pages, / (root)**.
+Do not edit `docs/` by hand: each build replaces it. People's documentation is in `documentation/`.
 
-**This does start a GitHub Actions run.** GitHub says a Pages site is ["always … deployed with a GitHub Actions workflow run"](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), even for a prebuilt branch. Any other static host can serve `dist/` under `/PDF-Editor/`; for another path, change `base` in `vite.config.ts` and `BASE` in `scripts/postbuild.mjs`.
+This repository has no workflow files. GitHub itself starts one [Pages deployment run](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) in Actions for each push to `main`.
+
+Any other static host can serve `docs/` under `/PDF-Editor/`. For another path, change `base` in `vite.config.ts` and `BASE` in `scripts/postbuild.mjs`.
 
 ## How it is built
 
@@ -76,11 +86,15 @@ React, TypeScript and Vite. PDF.js draws pages, a maintained fork of pdf-lib wri
 - `src/lib/geometry.ts` converts between what you see and PDF coordinates, including rotated and cropped pages.
 - `src/flows/` are the reusable tool screens; `src/features/` are the tools.
 
-More: [design system](docs/DESIGN.md), [design skills used](docs/SKILLS.md), [progress log](docs/PROGRESS.md).
+More: [design system](documentation/DESIGN.md), [design skills used](documentation/SKILLS.md), [progress log](documentation/PROGRESS.md).
+
+## Status
+
+Version 1.0.0, in maintenance: bug, security and compatibility fixes, but no new features for now.
 
 ## Contributing
 
-Add a tool by writing a component and one entry in the registry. Please include a test that opens the exported file and checks it. Never add real documents or real signatures as test data.
+Bug reports and fixes are welcome. A tool is a component plus one entry in the registry. Please include a test that opens the exported file and checks it. Never add real documents or real signatures as test data.
 
 ## Licence
 

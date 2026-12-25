@@ -2,7 +2,7 @@ import { expect, type Download, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { makePng } from '../helpers';
 
-export const SHOTS = new URL('../../docs/screenshots/', import.meta.url).pathname;
+export const SHOTS = new URL('../../documentation/screenshots/', import.meta.url).pathname;
 /** A made-up scribble: dark blue waves on clear paper. Not anybody's signature. */
 export const scribble = (paper: [number, number, number, number] = [0, 0, 0, 0]) =>
   makePng(420, 160, (x, y) => { const c = 80 + Math.sin(x / 17) * 42 * Math.cos(x / 110) + Math.sin(x / 41) * 14; return x > 20 && x < 400 && Math.abs(y - c) < 5 ? [31, 58, 122, 255] : paper; });

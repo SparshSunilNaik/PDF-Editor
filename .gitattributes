@@ -1,0 +1,2 @@
+# The built site: keep every byte as built, and leave it out of diffs and language statistics.
+docs/** -text -diff linguist-generated

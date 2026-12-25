@@ -34,6 +34,7 @@ export default defineConfig({
   plugins: [react(), csp()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   worker: { format: 'es' },
-  build: { target: 'es2022', chunkSizeWarningLimit: 1500, assetsInlineLimit: 0 },
+  // GitHub Pages serves the finished site from /docs on main.
+  build: { outDir: 'docs', target: 'es2022', chunkSizeWarningLimit: 1500, assetsInlineLimit: 0 },
   test: { include: ['tests/unit/**/*.test.ts'], environment: 'node', testTimeout: 30000 },
 });

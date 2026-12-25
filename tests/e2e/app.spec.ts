@@ -22,8 +22,8 @@ test('search, categories, back button', async ({ page }) => {
 test('dropping a file on the home page offers the right tools', async ({ page }) => {
   await page.goto('./'); await page.locator('input[type=file]').first().setInputFiles(asFile('x.pdf', await makePdf([{}]))); await page.getByRole('dialog').getByRole('button', { name: /Sign a PDF/ }).click(); await expect(page.getByRole('heading', { name: 'Your signature' })).toBeVisible();
 });
-test('signing talks to nobody, and works with the connection off', async ({ page, context }) => {
-  const sent: string[] = []; page.on('request', (r) => { const u = new URL(r.url()); if (!['blob:', 'data:'].includes(u.protocol) && (u.host !== 'localhost:4173' || r.method() !== 'GET' || r.postData())) sent.push(`${r.method()} ${r.url()}`); });
+test('signing talks to nobody, and works with the connection off', async ({ page, context, baseURL }) => {
+  const sent: string[] = [], home = new URL(baseURL!).host; page.on('request', (r) => { const u = new URL(r.url()); if (!['blob:', 'data:'].includes(u.protocol) && (u.host !== home || r.method() !== 'GET' || r.postData())) sent.push(`${r.method()} ${r.url()}`); });
   await page.goto('./'); await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForFunction(async () => (await caches.keys()).length > 0); await page.reload(); await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   await context.setOffline(true); await page.goto('tools/sign-pdf/'); await page.locator('.drop input[type=file]').setInputFiles(asFile('x.pdf', await makePdf([{}]))); await uploadSignature(page);
   expect((await save(page, () => page.getByRole('button', { name: 'Download signed PDF' }).click())).bytes.length).toBeGreaterThan(1000); expect(sent).toEqual([]);
