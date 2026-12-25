@@ -25,7 +25,7 @@ Sign, edit and convert PDFs without giving them to anybody. Everything happens i
 - The page's security policy blocks connections to any other address. A test tries one and expects it to fail.
 - Fonts, scripts, workers and OCR data are all served from the site itself.
 - Signatures and unfinished work are stored only if you ask, only in your browser, and one button erases them.
-- After the first visit, the app works without a connection. A test signs and exports a PDF offline.
+- After the first visit, the app works without a connection. A test signs and exports a PDF offline. Two larger pieces, the OCR data and the extra typefaces, are kept only once you have used them.
 
 ## Known limits
 
@@ -43,7 +43,7 @@ Sign, edit and convert PDFs without giving them to anybody. Everything happens i
 
 ## Run it
 
-Needs Node 22 or later.
+Needs Node 22.12 or later.
 
 ```sh
 npm install
